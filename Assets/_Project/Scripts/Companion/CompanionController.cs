@@ -413,15 +413,17 @@ public class CompanionController : MonoBehaviour
             motor.Stop();
     }
 
+    [SerializeField] private bool showDebugHud = true; 
+
     private void OnGUI()
     {
-        if (!Debug.isDebugBuild)
+        if (!showDebugHud)
             return;
 
         GUI.Box(
             new Rect(15f, 15f, 490f, 85f),
             "Companion: " + state +
-            "\nF: G�rev | Q: Bekle | R: Takip" +
+            "\nF: Görev | Q: Bekle | R: Takip" +
             "\n" + lastMessage
         );
     }
