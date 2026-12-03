@@ -15,6 +15,7 @@ public class CompanionMotor : MonoBehaviour
     private float stoppedSpeed = 0.05f;
 
     [SerializeField, Min(0.1f)]
+    
     private float pathCalculationTimeout = 5f;
 
     private NavMeshAgent agent;
@@ -49,7 +50,7 @@ public class CompanionMotor : MonoBehaviour
             !agent.isActiveAndEnabled ||
             !agent.isOnNavMesh)
         {
-            Fail("Böcek NavMesh üzerinde deðil veya motor etkin deðil.");
+            Fail("Bï¿½cek NavMesh ï¿½zerinde deï¿½il veya motor etkin deï¿½il.");
             return false;
         }
 
@@ -65,7 +66,7 @@ public class CompanionMotor : MonoBehaviour
             sampleRadius,
             filter))
         {
-            Fail("Hedefin yakýnýnda uygun NavMesh bulunamadý.");
+            Fail("Hedefin yakï¿½nï¿½nda uygun NavMesh bulunamadï¿½.");
             return false;
         }
 
@@ -75,7 +76,7 @@ public class CompanionMotor : MonoBehaviour
 
         if (!agent.SetDestination(destination))
         {
-            Fail("Yol isteði kabul edilmedi.");
+            Fail("Yol isteï¿½i kabul edilmedi.");
             return false;
         }
 
@@ -94,7 +95,7 @@ public class CompanionMotor : MonoBehaviour
 
         if (!agent.isActiveAndEnabled || !agent.isOnNavMesh)
         {
-            Fail("NavMesh baðlantýsý kayboldu.");
+            Fail("NavMesh baï¿½lantï¿½sï¿½ kayboldu.");
             return;
         }
 
@@ -107,7 +108,7 @@ public class CompanionMotor : MonoBehaviour
         {
             if (Time.time - requestTime > pathCalculationTimeout)
             {
-                Fail("Yol hesaplama süresi aþýldý.");
+                Fail("Yol hesaplama sï¿½resi aï¿½ï¿½ldï¿½.");
             }
 
             return;
@@ -115,7 +116,7 @@ public class CompanionMotor : MonoBehaviour
 
         if (agent.pathStatus != NavMeshPathStatus.PathComplete)
         {
-            Fail("Tam yol bulunamadý: " + agent.pathStatus);
+            Fail("Tam yol bulunamadï¿½: " + agent.pathStatus);
             return;
         }
 
@@ -125,7 +126,7 @@ public class CompanionMotor : MonoBehaviour
         {
             if (Time.time - requestTime > pathCalculationTimeout)
             {
-                Fail("Kalan yol mesafesi hesaplanamadý.");
+                Fail("Kalan yol mesafesi hesaplanamadï¿½.");
             }
 
             return;
@@ -154,7 +155,7 @@ public class CompanionMotor : MonoBehaviour
 
         if (!agent.hasPath && !closeToGoal)
         {
-            Fail("Hedefe ulaþmadan yol kayboldu.");
+            Fail("Hedefe ulaï¿½madan yol kayboldu.");
         }
     }
 
